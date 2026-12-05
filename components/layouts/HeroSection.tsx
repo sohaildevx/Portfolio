@@ -10,6 +10,7 @@ import { projects } from "@/constants/projects";
 import Contact from "@/components/layouts/Contact";
 import Education from "./Education";
 import GithubGraph from "./GithubGraph";
+import DitherBanner from "./DitherBanner";
 import OpenSourceContributions from "./OpenSourceContributions";
 import { SiGithub } from "react-icons/si";
 import { useState, useEffect } from "react";
@@ -31,26 +32,7 @@ const HeroSection = () => {
   return (
     <>
       
-      <div
-        className="w-full overflow-hidden"
-        style={{
-          WebkitMaskImage:
-            "linear-gradient(to bottom, black 85%, transparent 100%)",
-          maskImage:
-            "linear-gradient(to bottom, black 85%, transparent 100%)",
-        }}
-      >
-        <Image
-          src="/dither/dither_samurai_banner.gif"
-          alt="Dithered samurai resting under a starry night sky"
-          width={1489}
-          height={412}
-          sizes="(max-width: 896px) 100vw, 896px"
-          unoptimized
-          priority
-          className="w-full h-auto block bg-black"
-        />
-      </div>
+      <DitherBanner />
 
      
       <Section id="home">
