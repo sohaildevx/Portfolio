@@ -10,6 +10,7 @@ import { projects } from "@/constants/projects";
 import Contact from "@/components/layouts/Contact";
 import Education from "./Education";
 import GithubGraph from "./GithubGraph";
+import OpenSourceContributions from "./OpenSourceContributions";
 import { SiGithub } from "react-icons/si";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -213,6 +214,8 @@ const HeroSection = () => {
           </div>
 
           <GithubGraph />
+
+          <OpenSourceContributions />
         </div>
       </Section>
 
