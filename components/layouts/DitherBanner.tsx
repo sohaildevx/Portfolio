@@ -98,10 +98,10 @@ const DitherBanner = () => {
         onClick={switchBanner}
         aria-label={`Switch banner (currently ${BANNERS[active].label})`}
         title="Switch banner"
-        className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 inline-flex items-center justify-center rounded-full border border-white/20 bg-black/50 p-2.5 text-white/90 backdrop-blur-sm transition-all duration-300 hover:bg-black/75 hover:text-white hover:scale-110 active:scale-95 cursor-pointer"
+        className="absolute top-1.5 right-1.5 sm:top-3 sm:right-3 z-10 inline-flex items-center justify-center rounded-full border border-white/10 bg-black/25 p-1 sm:p-1.5 text-white/50 backdrop-blur-sm transition-all duration-300 hover:bg-black/70 hover:border-white/25 hover:text-white hover:scale-110 active:scale-95 cursor-pointer"
       >
         <Repeat
-          className="h-5 w-5 transition-transform duration-700 ease-in-out"
+          className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-700 ease-in-out"
           style={{ transform: `rotate(${rotation}deg)` }}
         />
       </button>
