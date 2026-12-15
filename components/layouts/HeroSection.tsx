@@ -37,16 +37,16 @@ const HeroSection = () => {
 
      
       <Section id="home">
-        <div className="flex flex-col gap-5 sm:gap-7 w-full">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+        <div className="-mt-10 sm:-mt-[55px] flex flex-col gap-5 sm:gap-7 w-full">
+          <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
             <Image
               src="/Profile.jpg"
               alt="Sohail Shaikh"
               width={200}
               height={200}
-              className="shrink-0 w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-2xl border border-gray-200 dark:border-white/10 object-cover"
+              className="relative z-10 shrink-0 w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-2xl border border-white dark:border-black object-cover"
             />
-            <div className="flex flex-col items-start text-left">
+            <div className="flex flex-col items-start text-left sm:mt-16">
               <h1 className="text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
                 Hi, I&apos;m Sohail
               </h1>
