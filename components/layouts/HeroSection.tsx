@@ -11,11 +11,12 @@ import Contact from "@/components/layouts/Contact";
 import Education from "./Education";
 import GithubGraph from "./GithubGraph";
 import DitherBanner from "./DitherBanner";
+import LiveClock from "@/components/ui/LiveClock";
 import OpenSourceContributions from "./OpenSourceContributions";
 import { SiGithub } from "react-icons/si";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { Clock, MapPin, X } from "lucide-react";
 import Link from "next/link";
 
 const HeroSection = () => {
@@ -36,24 +37,34 @@ const HeroSection = () => {
 
      
       <Section id="home">
-        <div className="flex flex-row justify-center items-center gap-3 sm:gap-8 w-full">
-          <div className="text-gray-900 dark:text-white flex flex-col items-start text-left">
-            <h1 className="text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
-              Hi, I&apos;m Sohail
-            </h1>
-            <p className="pt-1 sm:pt-2 text-sm sm:text-lg md:text-xl text-gray-600 dark:text-gray-300">
-              Full Stack Developer
-            </p>
-          </div>
-
-          <div className="shrink-0">
+        <div className="flex flex-col gap-5 sm:gap-7 w-full">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
             <Image
               src="/Profile.jpg"
-              alt="Profile Image"
+              alt="Sohail Shaikh"
               width={200}
               height={200}
-              className="rounded-full w-20 h-20 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-52 lg:h-52 object-cover"
+              className="shrink-0 w-24 h-24 sm:w-36 sm:h-36 md:w-44 md:h-44 rounded-2xl border border-gray-200 dark:border-white/10 object-cover"
             />
+            <div className="flex flex-col items-start text-left">
+              <h1 className="text-2xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+                Hi, I&apos;m Sohail
+              </h1>
+              <p className="pt-1 sm:pt-2 text-sm sm:text-lg md:text-xl text-gray-600 dark:text-gray-300">
+                Full Stack Developer
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-x-10 font-mono text-sm sm:text-base text-gray-600 dark:text-gray-400">
+            <span className="flex items-center gap-2">
+              <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+              pune, india
+            </span>
+            <span className="flex items-center gap-2">
+              <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <LiveClock />
+            </span>
           </div>
         </div>
       </Section>

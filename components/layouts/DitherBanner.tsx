@@ -26,12 +26,12 @@ const BANNERS: Banner[] = [
   {
     src: "/dither/dither_cape_banner.gif",
     alt: "Dithered hero standing under a starry night sky",
-    label: "Cape",
+    label: "Luffy",
   },
   {
     src: "/dither/dither_monkey_banner.png",
     alt: "Dithered monkey sitting on a rock",
-    label: "Monkey",
+    label: "Punch",
   },
 ];
 
@@ -205,6 +205,17 @@ const DitherBanner = () => {
           style={{ transform: `rotate(${rotation}deg)` }}
         />
       </button>
+
+      <span
+        key={active}
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute bottom-1.5 right-1.5 sm:bottom-3 sm:right-3 rounded-md bg-white/80 px-1.5 py-0.5 font-mono text-[10px] text-gray-600 backdrop-blur-sm dark:bg-black/70 dark:text-white/85 sm:text-xs"
+        style={{ animation: "banner-label-in 400ms ease-out" }}
+      >
+        {`${String(active + 1).padStart(2, "0")} / ${String(
+          BANNERS.length
+        ).padStart(2, "0")} · ${BANNERS[active].label.toLowerCase()}`}
+      </span>
     </div>
   );
 };
