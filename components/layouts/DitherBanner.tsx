@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Repeat } from "lucide-react";
 
 interface Banner {
@@ -21,23 +21,25 @@ const BANNERS: Banner[] = [
     alt: "Dithered hero standing under a starry night sky",
     label: "Cape",
   },
+  {
+    src: "/dither/dither_monkey_banner.png",
+    alt: "Dithered monkey sitting on a rock",
+    label: "Monkey",
+  },
 ];
-
-const STORAGE_KEY = "dither-banner";
 
 const CHANGE_EVENT = "dither-banner-change";
 
-const readIndex = (): number => {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    const index = saved === null ? 0 : Number(saved);
-    return Number.isInteger(index) && index >= 0 && index < BANNERS.length
-      ? index
-      : 0;
-  } catch {
-    
-    return 0;
-  }
+// Starts at the server value so hydration matches, then gets randomised
+// client-side in an effect. Every fresh page load picks a new banner —
+// the choice is deliberately not persisted.
+let activeIndex = 0;
+
+const readIndex = (): number => activeIndex;
+
+const setActiveIndex = (index: number) => {
+  activeIndex = index;
+  window.dispatchEvent(new Event(CHANGE_EVENT));
 };
 
 const subscribe = (onChange: () => void) => {
@@ -51,14 +53,15 @@ const DitherBanner = () => {
   const active = useSyncExternalStore(subscribe, readIndex, getServerSnapshot);
   const [rotation, setRotation] = useState(0);
 
+  // Randomise after hydration so the server HTML still matches, and so every
+  // page load shows a different banner.
+  useEffect(() => {
+    setActiveIndex(Math.floor(Math.random() * BANNERS.length));
+  }, []);
+
   const switchBanner = () => {
-    const next = (active + 1) % BANNERS.length;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, String(next));
-    } catch {
-      
-    }
-    window.dispatchEvent(new Event(CHANGE_EVENT));
+    // Cycles forward: 3rd -> 1st, 1st -> 2nd, 2nd -> 3rd, ...
+    setActiveIndex((active + 1) % BANNERS.length);
     setRotation((value) => value + 180);
   };
 
@@ -83,7 +86,7 @@ const DitherBanner = () => {
             height={412}
             sizes="(max-width: 896px) 100vw, 896px"
             unoptimized
-            priority={index === 0}
+            priority={index === active}
             className={`w-full h-auto block bg-black transition-opacity duration-700 ease-in-out ${
               index === active
                 ? "relative opacity-100"
